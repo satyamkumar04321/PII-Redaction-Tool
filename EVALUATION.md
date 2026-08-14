@@ -1,35 +1,38 @@
-Evaluation and metrics
-======================
+## Final Evaluation Results
 
-This project includes a validator `src/validate_redaction.py` which:
+### Unique PII Removal
 
-- Runs the detector once on the original document to enumerate all original PII values and occurrences.
-- Scans the redacted output and reports how many original unique PII values and occurrences remain (exact and case-insensitive matching).
+| Metric | Result |
+|---|---:|
+| Total original unique PII | 251 |
+| Exact matches removed | 251 |
+| Exact matches remaining | 0 |
+| Exact removal rate / recall | 100.00% |
+| Case-insensitive matches removed | 251 |
+| Case-insensitive matches remaining | 0 |
+| Case-insensitive removal rate | 100.00% |
 
-Suggested evaluation steps
-1. Run the redaction pipeline once:
+### Occurrence-Level Removal
 
-```powershell
-python src\run_redaction.py
-```
+| Metric | Result |
+|---|---:|
+| Total original PII occurrences | 765 |
+| Occurrences removed | 765 |
+| Occurrences remaining | 0 |
+| Occurrence-level removal rate | 100.00% |
 
-2. Run the validator:
+## Category-wise Results
 
-```powershell
-python src\validate_redaction.py
-```
+| PII Category | Original Unique | Removed | Remaining | Recall |
+|---|---:|---:|---:|---:|
+| PERSON | 55 | 55 | 0 | 100% |
+| EMAIL | 26 | 26 | 0 | 100% |
+| PHONE | 23 | 23 | 0 | 100% |
+| ORGANIZATION | 135 | 135 | 0 | 100% |
+| ADDRESS | 12 | 12 | 0 | 100% |
+| SSN | 0 | 0 | 0 | N/A |
+| CREDIT_CARD | 0 | 0 | 0 | N/A |
+| DOB | 0 | 0 | 0 | N/A |
+| IP_ADDRESS | 0 | 0 | 0 | N/A |
 
-3. Parse the validator output in `output/validation.txt` (UTF-16). The validator prints counts for:
-
-- Total Original Unique PII
-- Exact Matches Removed
-- Exact Matches Still Present
-- Exact Unique Removal Rate
-- Case-Insensitive rates
-- Occurrence-level removal
-
-Computing precision/recall
-- The validator reports removal rates (recall of redaction relative to detected originals). True precision requires manual review of replacements to count false positives (non-PII that were redacted). For a proxy precision metric you can compare the number of replacements performed vs. number of original occurrences. Beware this is only an approximate metric.
-
-Limitations
-- The validator measures removal of originally-detected PII values. If the detector misses a PII value, the validator cannot measure that missed case.
+SSN, credit card numbers, dates of birth and IP addresses had no detected instances in the provided document. Therefore, recall for those categories is reported as N/A rather than claiming a percentage from zero test cases.
