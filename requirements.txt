@@ -2,3 +2,5 @@ python-docx
 spacy
 Faker
 phonenumbers
+Flask
+gunicorn
